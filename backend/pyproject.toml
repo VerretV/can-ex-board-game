@@ -1,0 +1,29 @@
+[project]
+name = "backend"
+version = "0.1.0"
+description = "Multiplayer property trading board game API"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.166.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# E/F: errors (pycodestyle, pyflakes), I: import order, B: likely bugs, BLE: blind except.
+select = ["E", "F", "I", "B", "BLE"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
